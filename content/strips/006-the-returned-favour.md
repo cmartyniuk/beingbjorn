@@ -4,40 +4,40 @@ number: 6
 slug: the-returned-favour
 draft: false
 image: 006-the-returned-favour.png
-alt: Bjorn finally asks a friend for help after doing many favours, only to be accused of keeping score.
+alt: A friend keeps telling Bjorn, “I owe you one.” When Bjorn asks for help with his broken wheelbarrow, the friend accuses him of keeping score.
 aphorism: "Reciprocity is not the same thing as keeping score."
 
-sourceWidth: 1536
-sourceHeight: 1024
+sourceWidth: 1448
+sourceHeight: 1086
 panels:
-  - x: 10
-    y: 91
-    width: 499
-    height: 494
-    alt: 'Bjorn strains to move a heavy stone table while his smiling friend says, “Thanks, Bjorn. I really owe you one.”'
-  - x: 512
-    y: 93
-    width: 496
-    height: 491
-    alt: 'Two smaller scenes show Bjorn helping the same friend again and again. In one, Bjorn repairs a roof while the friend says, “You’re a lifesaver!” In the other, Bjorn carries a load of logs and helps with a cart while the friend says, “I owe you!”'
-  - x: 1011
-    y: 89
-    width: 515
-    height: 496
-    alt: 'Later, Bjorn asks, “Could you give me a hand with this?” He gestures toward a broken wheelbarrow while the friend stands nearby.'
-  - x: 11
-    y: 592
-    width: 499
-    height: 380
-    alt: 'The friend hesitates beside a sun dial and replies, “Today? I’ve got kind of a lot going on.” Bjorn listens with his mouth open in surprise.'
-  - x: 512
-    y: 591
-    width: 497
-    height: 380
-    alt: 'Bjorn points back toward the friend’s shelter and says nothing, looking surprised and taken aback with his mouth open. The friend raises his hands and says, “Wait... were you keeping score?”'
-  - x: 1011
-    y: 590
-    width: 515
-    height: 380
-    alt: 'Bjorn trudges away pulling the wheelbarrow, while the friend calls after him, “Wow. So all those favours had strings attached?”'
+  - x: 17
+    y: 87
+    width: 469
+    height: 475
+    alt: 'Grinning with effort, Bjorn lifts a heavy stone tabletop into place. His friend points towards the cave and says, “Thanks, Bjorn. I really owe you one.”'
+  - x: 490
+    y: 87
+    width: 454
+    height: 475
+    alt: 'Bjorn repairs the thatched roof while his friend gives him a thumbs-up and says, “You’re a lifesaver!” Below, Bjorn carries a bundle of firewood on his back. His friend clasps his hands and says, “I owe you!”'
+  - x: 950
+    y: 87
+    width: 481
+    height: 475
+    alt: 'Bjorn smiles and gestures towards his broken wheelbarrow. The wheel and axle lie on the ground beside it. “Could you give me a hand with this?”'
+  - x: 17
+    y: 568
+    width: 469
+    height: 459
+    alt: 'Bjorn looks surprised. His friend reclines in the sun beside a stone sundial, feet up, sipping a drink through a straw. “Today? I’ve kind of got a lot going on.”'
+  - x: 490
+    y: 568
+    width: 454
+    height: 459
+    alt: 'Bewildered, Bjorn puts a hand to his chest and says, “But I thought we helped each other.” His friend throws up his hands. “Wait... were you keeping score?”'
+  - x: 950
+    y: 568
+    width: 481
+    height: 459
+    alt: 'His friend flings his arms wide and calls after him, “Wow. So all those favours had strings attached?” Head bowed, Bjorn trudges away with the wheel tucked under one arm, dragging the broken wheelbarrow behind him.'
 ---
