@@ -1,8 +1,16 @@
 ---
 const { comic, previous, next } = Astro.props;
 ---
-<div class="strip-heading"><h1>{comic.title}</h1><span class="number">no. {String(comic.number).padStart(3,'0')}</span></div>
-<ol class="panel-strip" aria-label={comic.title}>{comic.panels.map((p,i) => <li><img src={p.variants.at(-1).src} srcset={p.variants.map(v => v.src+' '+v.width+'w').join(', ')} sizes="(max-width: 599px) calc(100vw - 32px), (max-width: 899px) calc((100vw - 56px) / 2), (max-width: 1152px) calc((100vw - 78px) / 3), 358px" width={p.width} height={p.height} alt={p.alt} loading={i === 0 ? 'eager' : 'lazy'}/></li>)}</ol>
+<div class="strip-heading"><h1>{comic.title}</h1><span class="number">no. {comic.label}</span></div>
+<ol class:list={['panel-strip', { panoramic: comic.panels.some(p => p.wide) }]} aria-label={comic.title}>
+  {comic.panels.map((p,i) => {
+    const src = p.variants.at(-1).src;
+    const image = <img src={src} srcset={p.variants.map(v => v.src+' '+v.width+'w').join(', ')}
+      sizes={p.wide ? '100vw' : '(max-width: 599px) calc(100vw - 32px), (max-width: 899px) calc((100vw - 56px) / 2), (max-width: 1152px) calc((100vw - 78px) / 3), 358px'}
+      width={p.width} height={p.height} alt={p.alt} loading={i === 0 ? 'eager' : 'lazy'}/>;
+    return <li class:list={[{ wide: p.wide }]}>{p.wide ? <a href={src} title="View full-size panel">{image}</a> : image}</li>;
+  })}
+</ol>
 {comic.aphorism && <p class="aphorism"><strong>{comic.aphorism}</strong></p>}
 {comic.transcript && <details class="transcript"><summary>transcript</summary><div class="transcript-text">{comic.transcript}</div></details>}
 <nav class="bottom-nav" aria-label="Comic navigation">{previous ? <a href={'/strips/'+previous.slug+'/'} data-umami-event="previous-strip"
@@ -54,4 +62,15 @@ data-umami-event-from={comic.slug}>all the strips</a>{next ? <a
 }
 
   .aphorism { text-align: center; font-size: clamp(1.25rem, 2.5vw, 1.65rem); line-height: 1.4; margin: 24px auto 0; max-width: 900px; }
+
+  .panel-strip.panoramic {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .panoramic .wide { grid-column: 1 / -1; }
+  .panoramic .wide a { display: block; cursor: zoom-in; }
+  .panoramic img { width: 100%; height: auto; }
+  @media (max-width: 599px) {
+    .panel-strip.panoramic { grid-template-columns: 1fr; }
+  }
 </style>

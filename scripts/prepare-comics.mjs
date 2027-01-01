@@ -16,8 +16,12 @@ for (const file of files) {
   if (d.draft === true) continue;
   if (d.aphorism !== undefined && typeof d.aphorism !== 'string') fail('aphorism must be text');
   if (!d.title || !d.alt || !integer(d.number, 1) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.slug)) fail('invalid title, alt, number or slug');
-  if (numbers.has(d.number) || slugs.has(d.slug)) fail('duplicate number or slug');
-  numbers.add(d.number); slugs.add(d.slug);
+  // An optional letter inserts a strip after its numbered neighbour.
+  const suffix = d.suffix === undefined ? '' : d.suffix;
+  if (typeof suffix !== 'string' || !/^[a-z]?$/.test(suffix)) fail('suffix must be a single lowercase letter');
+  const label = String(d.number).padStart(3, '0') + suffix;
+  if (numbers.has(label) || slugs.has(d.slug)) fail('duplicate number or slug');
+  numbers.add(label); slugs.add(d.slug);
   if (typeof d.image !== 'string' || path.basename(d.image) !== d.image || !/\.png$/i.test(d.image)) fail('image must be a PNG filename inside artwork/');
   const source = path.join(root, 'artwork', d.image);
   const meta = await sharp(source).metadata();
@@ -41,9 +45,9 @@ for (const file of files) {
     }
     panels.push({...p, variants});
   }
-  comics.push({aphorism:(d.aphorism || '').trim(), title:d.title, number:d.number, slug:d.slug, alt:d.alt, full:base+'full.webp', fullWidth, fullHeight:Math.round(meta.height*fullWidth/meta.width), panels, transcript:content.trim()});
+  comics.push({aphorism:(d.aphorism || '').trim(), title:d.title, number:d.number, suffix, label, slug:d.slug, alt:d.alt, full:base+'full.webp', fullWidth, fullHeight:Math.round(meta.height*fullWidth/meta.width), panels, transcript:content.trim()});
 }
-comics.sort((a,b) => a.number-b.number);
+comics.sort((a,b) => a.number-b.number || a.suffix.localeCompare(b.suffix));
 await fs.mkdir('src/data', {recursive:true});
 await fs.writeFile('src/data/comics.json', JSON.stringify(comics, null, 2));
 console.log('Prepared ' + comics.length + ' published strip(s).');
